@@ -14,24 +14,30 @@ Extract this zip file. Within the extracted folder, ```Dependencies_x64_Release`
 
 Here are the step-by-step instructions for how to use this tool to debug DLL dependency issues. 
 
-1. Right-click on ```DependenciesGUI.exe``` and choose ```Copy as Path``` (Note: On Windows 10, you may need to hold shift key during right-click to see this option)
-    
-    ![copy_as_path](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/809ec8d3-e549-43b0-a77d-63e3090af7c4)
+1. Run ```DependenciesGUI.exe``` by double-clicking on it. It will look like this upon opening:  
+   ![dependencies_opened](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/6f232976-dfb6-409a-b253-539ddbcc080e)
 
-2. In Windows explorer, navigate to the folder where you have Audacity installed (typically ```C:\Program Files\Audacity```), right-click someplace in the folder (but not on a file) and choose ```Open in terminal``` (Note: In Windows 10, you may need to hold shift key during right-click to see this option).  
-    ![open_in_terminal](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/8d2e23be-f13d-40ce-9918-d6366f1a9278)
+2. Using Windows Explorer, go to the folder that Audacity is installed (typically ```C:\Program Files\Audacity```). Inside this folder is another folder called ```modules```. Go into this folder, and look for the file called ```mod-openvino.dll```. Drag this file into the Dependencies tool:  
+   ![drag](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/7d1ec18e-a0a1-424e-b403-a40cc6480be7)
 
+3. The initial analysis will be performed, and it will look like the following picture -- which gives the results that none of the DLL's can be found:  
+   ![image](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/4cecc522-7933-46a7-bce7-80dec0c352b6)
 
-3. Run the following commands:
+4. We need to add the ```Audacity``` folder to the search path so that the tool is able to resolve the required DLLs. To do this, go to *Options* and click *Customize search folders*:  
+   ![image](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/af5fe003-087f-4e6b-9ef7-888e9ef1a70b)
 
-  ```
-  cmd
-  ```
+5. In the window that pops up, click *New*, and then add the path to the Audacity installation folder. This is typically ```C:\Program Files\Audacity```:  
+   ![image](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/c78c5059-e8a1-4637-b476-b5ba2fbee280)
 
-  ```
-  <right-click to paste the path you copied in step 1> modules\mod-openvino.dll
-  ```
-  ![terminal](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/756f5ee6-a8b0-46ad-9054-b1eff7b8e45b)
+6. Click *OK*. The majority (or ideally, all) of the items in the list shouldn't be red anymore. It should look something like this:  
+   ![image](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/f0a79ae0-6fa8-4d51-92af-80c2c1b669d7)
 
+7. Items in the list that are still not resolved here are probably what are causing your issues. For example, the following picture demonstrates an environment where *whisper.dll* is missing for whatever reason:  
+   ![image](https://github.com/intel/openvino-plugins-ai-audacity/assets/107415876/20ca7980-73ee-41b0-bb5d-4ab9622d9334)
 
+  You will hopefully be able to easily spot some missing DLL here. If so, go ahead and file an issue and we'll help you figure out how to get it resolved. 
+
+  If you don't see any missing DLL's reported, try to dive down one layer into each DLL to see if any errors pop up. Keep doing this until you find the missing DLL.
+
+  
 
